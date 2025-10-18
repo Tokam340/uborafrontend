@@ -1,0 +1,99 @@
+.test-btn {
+    background-color: #0c70f2;
+    color: white;
+    padding: 0.3vw 0.8vw;
+    border: none;
+    margin: 0 auto;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1vw;
+    text-align: center;
+    width: 20%;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.3s ease;
+}
+
+.test-btn-none{
+    background-color: #b2b2b2;
+    color: white;
+    padding: 0.3vw 0.8vw;
+    border: none;
+    margin: 0 auto;
+    border-radius: 5px;
+    font-size: 1vw;
+    text-align: center;
+    width: 20%;
+}
+.test-btn:hover {
+    background-color: #0c70f2;
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2);
+}
+
+.link{
+    width: 100%;
+    text-decoration: none;
+    color: white;
+}
+
+@media screen and (max-width: 480px) {
+    .test-btn {
+        background-color: #0c70f2;
+        color: white;
+        padding: 10px 0px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 17px;
+        text-decoration: none;
+        width: 50%;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transition: box-shadow 0.3s ease;
+    }
+
+    .test-btn-none{
+        background-color: #b2b2b2;
+        color: white;
+        padding: 10px 0px;
+        border: none;
+        border-radius: 5px;
+        font-size: 17px;
+        text-decoration: none;
+        width: 50%;
+    }
+
+    .link{
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 768px){
+
+    .test-btn {
+        background-color: #0c70f2;
+        color: white;
+        padding: 10px 0px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 17px;
+        text-decoration: none;
+        width: 30%;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transition: box-shadow 0.3s ease;
+    }
+
+    .test-btn-none{
+        background-color: #b2b2b2;
+        color: white;
+        padding: 10px 0px;
+        border: none;
+        border-radius: 5px;
+        font-size: 17px;
+        text-decoration: none;
+        width: 30%;
+    }
+
+    .link{
+        width: 100%;
+    }
+}

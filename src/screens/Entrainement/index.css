@@ -1,0 +1,140 @@
+.banner-container {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    background: url('../../img/image_menu_1.jpg');
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 0;
+}
+
+.banner-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); /* Rectangle noir transparent */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+}
+
+.banner-title {
+    font-size: 3rem;
+    margin: 0;
+    font-weight: bold;
+}
+
+.banner-subtitle {
+    font-size: 1.5rem;
+    margin: 10px 0 0 0;
+    padding : 20px;
+}
+
+
+/* Bande verte pour les actualités */
+.news-ticker {
+    background-color: #2d6a4f; /* Couleur de la bande verte */
+    color: white;
+    height: 2.5em; /* Taille initiale pour les écrans plus grands */
+    margin-top: -50px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    white-space: nowrap;
+}
+
+/* Style du texte défilant */
+.news-ticker p {
+    display: inline-block;
+    white-space: nowrap;
+    animation: scroll-left 20s linear infinite; /* Durée de défilement ajustable */
+    padding-left: 100%; /* Commence en dehors de la vue */
+    font-size: 1.1rem; /* Taille initiale du texte */
+}
+
+/* Animation pour faire défiler le texte */
+@keyframes scroll-left {
+    0% {
+        transform: translateX(0); /* Position de départ */
+    }
+    100% {
+        transform: translateX(-100%); /* Fin du défilement */
+    }
+}
+
+/* Ajustements pour les petits écrans */
+@media screen and (max-width: 768px) {
+    .news-ticker {
+        height: 2em; /* Réduit la hauteur de la bande sur petits écrans */
+        position: relative;
+        margin-top: -1em;
+       
+        
+    }
+
+    .news-ticker p {
+        font-size: 0.9rem; /* Réduit la taille du texte sur petits écrans */
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .news-ticker {
+        height: 2em; /* Réduction supplémentaire pour très petits écrans */
+        margin-top: -1em;
+    }
+
+    .news-ticker p {
+        font-size: 0.9rem; /* Réduction supplémentaire de la taille du texte */
+    }
+}
+
+
+
+/* Conteneur pour les 4 options d'entraînement */
+.training-options-container {
+    display: flex;
+    flex-direction: column; /* Empile les éléments verticalement */
+    align-items: center; /* Centre les rectangles horizontalement */
+    gap: 50px; /* Espacement entre les rectangles */
+    margin-top: 50px; /* Espacement entre la bande et les rectangles */
+    margin-bottom: 50px;
+}
+
+/* Style pour chaque option d'entraînement (rectangle) */
+.training-option {
+    background-color: #2d6a4f; 
+    border-radius: 15px;
+    padding: 15px 30px;
+    width: 300px; /* Largeur des rectangles */
+    text-align: center;
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 1.5em;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Ombre légère */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.training-option:hover {
+    transform: translateY(-5px); /* Légère élévation au survol */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3); /* Ombre plus marquée au survol */
+}
+
+/* Adaptation sur petits écrans */
+@media (max-width: 768px) {
+    .training-option {
+        padding: 15px 30px;
+        font-size: 16px;
+    }
+}
+
+
+.rectangles a {
+    text-decoration: none; /* Enlève la sous-ligne des liens */
+}

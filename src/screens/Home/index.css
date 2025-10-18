@@ -1,0 +1,1397 @@
+
+.logo_text{
+    width: 550px;
+    height: 200px;
+}
+
+
+/* Bande verte pour les actualités */
+.news-ticker {
+    background-color: #0c70f2; /* Couleur de la bande verte */
+    color: white;
+    height: 2.5em; /* Taille initiale pour les écrans plus grands */
+    margin-top: -10px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    white-space: nowrap;
+}
+
+/* Style du texte défilant */
+.news-ticker p {
+    display: inline-block;
+    white-space: nowrap;
+    animation: scroll-left 20s linear infinite; /* Durée de défilement ajustable */
+    padding-left: 100%; /* Commence en dehors de la vue */
+    font-size: 1.1rem; /* Taille initiale du texte */
+}
+
+/* Animation pour faire défiler le texte */
+@keyframes scroll-left {
+    0% {
+        transform: translateX(0); /* Position de départ */
+    }
+    100% {
+        transform: translateX(-100%); /* Fin du défilement */
+    }
+}
+
+/* Ajustements pour les petits écrans */
+@media screen and (max-width: 768px) {
+    .news-ticker {
+        height: 2em; /* Réduit la hauteur de la bande sur petits écrans */
+        position: relative;
+        margin-top: -1em;
+       
+        
+    }
+
+    .news-ticker p {
+        font-size: 0.9rem; /* Réduit la taille du texte sur petits écrans */
+    }
+
+    .logo_text{
+        width: 350px;
+        height: 125px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .news-ticker {
+        height: 2em; /* Réduction supplémentaire pour très petits écrans */
+        margin-top: -1em;
+    }
+
+    .news-ticker p {
+        font-size: 0.9rem; /* Réduction supplémentaire de la taille du texte */
+    }
+
+    .slideshow-container {
+        width: 100%;
+        height: 0px;
+    }
+
+    .logo_text{
+        width: 250px;
+        height: 80px;
+    }
+}
+
+
+/* Style pour le grand titre après la bande */
+.main-heading {
+    text-align: center; /* Centrer le titre */
+    font-size: clamp(1.5rem, 5vw, 3rem); /* Ajuste la taille du texte proportionnellement à la largeur de l'écran */
+    font-weight: bold; /* Mettre en gras */
+    margin: 20vw 0; /* Espace autour du titre */
+    color: #0c70f2; /* Assortir au vert de la bande défilante */
+    white-space: nowrap; /* Empêche le texte de passer à la ligne */
+}
+
+/* Media query pour limiter la taille du texte sur les grands écrans */
+@media (min-width: 1200px) {
+    .main-heading {
+        font-size: 100px; /* Fixer une taille maximum pour les écrans très larges */
+    }
+}
+
+/* Media query pour réduire la taille du texte sur les petits écrans */
+@media (max-width: 600px) {
+    .main-heading {
+        font-size: 8vw; /* Réduit encore plus la taille du texte sur les petits écrans */
+    }
+}
+
+/* Overlay qui couvre uniquement le diaporama */
+.overlay-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%; /* Couvre la largeur du diaporama */
+    height: 100%; /* Couvre la hauteur du diaporama */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column; /* Empile les éléments verticalement */
+    color: #ffffff;
+    text-align: center;
+    padding: 20px;
+    box-sizing: border-box; /* Inclut le padding dans les dimensions */
+}
+
+/* Le texte reste centré */
+.overlay-content h1 {
+    font-size: 10vw; /* Taille du texte relative à la largeur de l'écran */
+    margin-bottom: 0;
+    margin-top: -80px;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+    color: #fff;
+}
+
+.overlay-content p {
+    font-size: 2.9vw; /* Taille du texte relative à la largeur de l'écran */
+    margin: 0px 0;
+    margin-bottom: 20px;
+    padding: 20px 40px;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+/* Container pour les boutons */
+.button-container {
+    display: flex;
+    justify-content: center;
+    gap: 50px; /* Espace entre les boutons */
+    margin-top: 20px;
+}
+
+/* Styles des boutons */
+.button {
+    background-color: #0c70f2;
+    color: white;
+    font-size: 1.9vw;
+    padding: 15px 30px;
+    border-radius: 15px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.button:hover {
+    background-color: rgba(15, 81, 235, 0.9);
+}
+
+.overlay-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%; /* Couvre la largeur du diaporama */
+    height: 100%; /* Couvre la hauteur du diaporama */
+    background-color: rgba(0, 0, 0, 0.5); /* Rectangle semi-transparent */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column; /* Empile les éléments verticalement */
+    color: #ffffff;
+    text-align: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+
+/* Ajustements pour les petits écrans */
+@media screen and (max-width: 768px) {
+    .overlay-container {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%; /* Couvre la largeur du diaporama */
+        height: 100%; /* Couvre la hauteur du diaporama */
+        background-color: rgba(0, 0, 0, 0.5); /* Rectangle semi-transparent */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column; /* Empile les éléments verticalement */
+        color: #ffffff;
+        text-align: center;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    .overlay-content h1 {
+        font-size: 80px; /* Taille plus petite pour s'adapter à l'écran */
+        margin-bottom: 0; /* Ajoute un espace sous le titre */
+        text-align: center; /* Centre le texte */
+    }
+
+    .overlay-content p {
+        font-size: 20px; /* Ajuste la taille du texte */
+        padding: 0px 0px;
+        margin-bottom: 10px; /* Espace sous le paragraphe */
+        text-align: center; /* Centre le texte */
+    }
+
+    .button-container {
+        display: flex;
+        flex-direction: column; /* Place les boutons verticalement */
+        gap: 20px; /* Espace entre les boutons */
+        width: 80%;
+        justify-content: center;
+        align-items: center;
+        margin-top: 5vw; /* Ajoute un espace entre le texte et les boutons */
+    }
+
+    .button {
+        font-size: 16px; /* Taille de texte flexible */
+        padding: 10px 20px; /* Plus de rembourrage pour plus de lisibilité */
+        border-radius: 15px; /* Boutons arrondis */
+        text-decoration: none;
+        font-weight: bold;
+        transition: background-color 0.3s ease;
+        text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.3);
+        width: 60%; /* Largeur des boutons */
+        text-align: center;
+    }
+}
+
+/* Ajustement pour petits écrans (smartphones) */
+@media screen and (max-width: 480px) {
+    .overlay-container {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%; /* Couvre la largeur du diaporama */
+        height: 100%; /* Couvre la hauteur du diaporama */
+        background-color: rgba(0, 0, 0, 0.5); /* Rectangle semi-transparent */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column; /* Empile les éléments verticalement */
+        color: #ffffff;
+        text-align: center;
+        padding: 10px;
+        box-sizing: border-box;
+    }
+
+    .overlay-content h1 {
+        font-size: 80px; /* Taille plus petite pour s'adapter à l'écran */
+        margin-bottom: 0; /* Ajoute un espace sous le titre */
+        text-align: center; /* Centre le texte */
+    }
+
+    .overlay-content p {
+        font-size: 20px; /* Ajuste la taille du texte */
+        padding: 0px 0px;
+        margin-bottom: 10px; /* Espace sous le paragraphe */
+        text-align: center; /* Centre le texte */
+    }
+
+    .mySlides img {
+        width: auto;
+        height: 50px; /* Pour garder l'image responsive */
+        transition: transform 10s ease; /* Transition lente pour l'effet de zoom */
+        animation: zoom-in-out 10s ease-in-out infinite; /* Animation de zoom continu sur toutes les images */ 
+    }
+
+    .button-container {
+        display: flex;
+        flex-direction: column; /* Place les boutons verticalement */
+        gap: 20px; /* Espace entre les boutons */
+        width: 100%;
+        justify-content: center;
+        align-items: center;
+        margin-top: 5vw; /* Ajoute un espace entre le texte et les boutons */
+    }
+
+    .button {
+        font-size: 14px; /* Taille de texte flexible */
+        padding: 5px 15px; /* Plus de rembourrage pour plus de lisibilité */
+        border-radius: 15px; /* Boutons arrondis */
+        text-decoration: none;
+        font-weight: bold;
+        transition: background-color 0.3s ease;
+        text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.3);
+        width: 60%; /* Largeur des boutons */
+        text-align: center;
+    }
+}
+
+
+/* Styles pour le diaporama */
+.slideshow-wrapper {
+    position: relative;
+    width: 100%;
+    background-image: url('../../img/image_menu_2.jpg');
+    height: auto; /* Laisse la hauteur du diaporama s'adapter au contenu */
+    max-height: 100vh; /* Limite la hauteur maximale à 100% de la hauteur de la fenêtre */
+    overflow: hidden; /* Empêche le débordement */
+    
+}
+
+.slideshow-container {
+    background-image: url("../../img/image_menu_2.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    position: relative;
+    width: 100%;
+    height: 750px;
+    transition: transform 10s ease; /* Transition lente pour l'effet de zoom */
+    animation: zoom-in-out 10s ease-in-out infinite;
+}
+
+/* .mySlides img {
+    width: 100%;
+    height: auto;
+    transition: transform 10s ease; 
+    animation: zoom-in-out 10s ease-in-out infinite; 
+    
+} */
+
+
+/* Animation de zoom continu */
+@keyframes zoom-in-out {
+    0% {
+        transform: scale(1); /* Taille initiale */
+    }
+    50% {
+        transform: scale(1.1); /* Zoom à 110% à mi-chemin */
+    }
+    100% {
+        transform: scale(1); /* Retour à la taille initiale */
+    }
+}
+
+/* Ajoute l'effet de zoom aux images actives uniquement */
+.active-slide img {
+    transform: scale(1.1); /* Zoom à 110% */
+}
+
+/* Effet de transition entre les images */
+.active-slide {
+    display: block;
+    animation: slide-left 1.5s ease-in-out;
+    
+}
+
+@keyframes slide-left {
+    from {
+        transform: translateX(100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+.prev-slide {
+    display: block;
+    animation: slide-right 1.5s ease-in-out;
+}
+
+@keyframes slide-right {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+
+/* Style des boutons "prev" et "next" */
+.prev, .next {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    width: auto;
+    padding: 16px;
+    margin-top: -22px;
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+    transition: 0.6s ease;
+    border-radius: 0 3px 3px 0;
+    user-select: none;
+    z-index: 2
+}
+
+.prev {
+    left: 0;
+    border-radius: 3px 0 0 3px;
+}
+
+.next {
+    right: 0;
+    border-radius: 0 3px 3px 0;
+}
+
+/* Style des boutons au survol */
+.prev:hover, .next:hover {
+    background-color: rgba(0,0,0,0.8);
+}
+
+/* Cacher la bande blanche par défaut */
+.social-bar {
+    display: none;
+}
+/* Cacher les logos sur les grands écrans */
+@media (min-width: 769px) {
+    .social-bar {
+        display: none; /* Cache la barre des logos sur les grands écrans */
+    }
+}
+
+/* Afficher les logos sur les petits écrans */
+@media (max-width: 768px) {
+    .slideshow-container {
+        width: 100%;
+        height: 450px;
+    }
+    .social-bar {
+        display: flex; /* Affiche la barre des logos sur les petits écrans */
+        justify-content: center;
+        align-items: center;
+        background-color: none;
+        padding: 10px 0;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1;
+    }
+
+    .social-bar img {
+        margin: 0 10px;
+        width: 30px;
+        height: 30px; /* Ajuste la taille des images si nécessaire */
+    }
+}
+
+
+/* Style pour les petits écrans */
+@media screen and (max-width: 768px) {
+    /* Affiche les images du diaporama en vertical */
+    .slideshow-container img {
+        height: 60vh; /* Occupe toute la hauteur de l'écran */
+        width: auto; /* Largeur automatique pour garder la proportion */
+    }
+}    
+
+.main-heading {
+    text-align: center;
+    margin-top: 50px;
+    margin-bottom: 30px;
+    font-size: 2rem; /* Ajuste la taille du texte selon tes besoins */
+}
+/* Section packs */
+.packs {
+    background-color: #fff;
+    padding: 50px 0;
+    margin-bottom: 0;
+}
+
+.pack-grid {
+    display: flex;
+    justify-content: center; /* Centre les rectangles */
+    gap: 60px; /* Espacement entre les rectangles */
+    flex-wrap: wrap; /* Permet de passer à la ligne sur écrans petits */
+    width: 80%; /* Prend toute la largeur de la page */
+    margin: 0 auto;
+}
+
+
+.pack {
+    background-color: white;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    text-align: center;
+    flex: 1 1 200px; /* Ajuste la taille minimale des rectangles */
+    max-width: 250px; /* Limite la largeur des rectangles */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* Légère ombre pour effet */
+    transition: transform 0.3s ease; /* Transition pour l'effet de survol */
+}
+
+.pack h4 {
+    color: #0c70f2;
+    margin-bottom: 15px;
+}
+
+.pack p {
+    margin: 10px 0;
+}
+
+.pack .price {
+    font-size: 1.5rem;
+    color: #1b5230;
+    margin-bottom: 15px;
+}
+
+.pack .btn {
+    display: inline-block;
+    background-color: #0c70f2;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    margin-top: 15px;
+    transition: background-color 0.3s ease;
+}
+
+.pack:hover {
+ transform: translateY(-10px); /* Déplace le rectangle vers le haut de 10px */
+ }
+
+/* Media queries pour petits écrans */
+@media (max-width: 768px) {
+    .pack-grid {
+        gap: 10px; /* Réduit l'espacement entre les rectangles */
+    }
+    
+    .pack {
+        flex: 1 1 100%; /* Les rectangles prennent toute la largeur */
+        max-width: 100%;
+    }
+}
+/* Style pour les rectangles arrondis de la page des sujets d'expression écrite */
+.rounded-rectangle {
+    background-color: #f0f0f0;
+    border-radius: 15px;
+    width: 200px;
+    margin: 10px;
+    padding: 20px;
+    font-size: 16px;
+    text-align: center;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Section du contenu */
+.content {
+    margin-top: 20px;
+    padding: 20px;
+    background-color: #ffffff;
+}
+
+/* Bouton "Continuer" */
+.btn-primary {
+    background-color: #0c70f2;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn-primary:hover {
+    background-color: rgba(15, 81, 235, 0.9);
+}
+
+
+
+/* Bande verte avec le texte Lisez et entraînez vous */
+.green-banner-top {
+    background-color: #0c70f2; /* Vert */
+    height: clamp(150px, 20vh, 300px); /* Hauteur flexible : min 150px, max 300px, adaptative à 20% de la hauteur de la fenêtre */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 0; /* Espacement par rapport au contenu précédent */
+    margin-bottom: 0;
+}
+
+.green-banner-top h2 {
+    color: white;
+    font-size: clamp(1.5rem, 5vw, 3rem);  /* Définit une taille de police flexible */
+    margin: 0;
+    white-space: nowrap;
+}
+
+/* Conteneur pour les 4 options d'entraînement */
+.training-options-container {
+    display: flex;
+    flex-direction: column; /* Empile les éléments verticalement */
+    align-items: center; /* Centre les rectangles horizontalement */
+    gap: 30px; /* Espacement entre les rectangles */
+    margin-top: 50px; /* Espacement entre la bande et les rectangles */
+    margin-bottom: 50px;
+}
+
+/* Style pour chaque option d'entraînement (rectangle) */
+.training-option {
+    background-color: #0c70f2; 
+    border-radius: 15px;
+    padding: 15px 30px;
+    width: 300px; /* Largeur des rectangles */
+    text-align: center;
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 1.5em;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Ombre légère */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.training-option:hover {
+    transform: translateY(-5px); /* Légère élévation au survol */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3); /* Ombre plus marquée au survol */
+}
+
+/* Adaptation sur petits écrans */
+@media (max-width: 768px) {
+    .training-option {
+        padding: 15px 30px;
+        font-size: 16px;
+    }
+}
+
+
+.rectangles a {
+    text-decoration: none; /* Enlève la sous-ligne des liens */
+}
+
+.rectangles .rounded-rectangle {
+    cursor: pointer; /* Change le curseur pour indiquer que c'est cliquable */
+    display: block; /* Le rectangle occupe toute la zone du lien */
+    width: 100%; /* Le lien englobe entièrement le contenu du rectangle */
+}
+
+/* Conteneur global pour les rectangles et le carrousel */
+.content-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Aligne le contenu en haut */
+    gap: 7vw; /* Espace entre le carrousel et les rectangles */
+    margin-top: 50px;
+    margin-bottom: 50px;
+    flex-wrap: wrap; /* Permet de passer à la ligne sur petit écran */
+}
+
+/* Conteneur pour le carrousel d'images */
+.image-carousel-container {
+    position: relative;
+    width: 500px; /* Largeur du carré */
+    height: 500px; /* Hauteur du carré */
+    overflow: hidden; /* Cache les parties débordantes des images */
+    margin-top: -40px; /* Espacement au-dessus */
+    margin-bottom: 50px; /* Espacement en bas */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+/* Conteneur des images du carrousel */
+.carousel {
+    display: flex;
+    transition: transform 0.5s ease-in-out; /* Transition fluide entre les images */
+}
+
+/* Style pour chaque image du carrousel */
+.carousel-image {
+    width: 100%; /* Chaque image occupe 100% du conteneur */
+    height: 100%; /* Même hauteur que le conteneur */
+    object-fit: cover; /* Couvre toute la zone du conteneur sans déformer l'image */
+}
+
+/* Style des boutons next et prev */
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%); /* Centrer les boutons verticalement */
+    background-color: rgba(0, 0, 0, 0.5); /* Fond semi-transparent */
+    color: white;
+    border: none;
+    font-size: 30px;
+    padding: 10px;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.prev-btn {
+    left: 10px; /* Positionnement du bouton "prev" à gauche */
+}
+
+.next-btn {
+    right: 10px; /* Positionnement du bouton "next" à droite */
+}
+
+/* Conteneur pour les 4 options d'entraînement */
+.training-options-container {
+    display: flex;
+    flex-direction: column; /* Empile les éléments verticalement sur mobile */
+    align-items: center; /* Centre les rectangles horizontalement */
+    gap: 30px; /* Espacement entre les rectangles */
+    margin-top: 50px; /* Espacement entre la bande et les rectangles */
+    margin-bottom: 50px;
+}
+
+/* Style pour chaque option d'entraînement (rectangle) */
+.training-option {
+    background-color: #0c70f2; 
+    border-radius: 15px;
+    padding: 15px 30px;
+    width: 300px; /* Largeur des rectangles */
+    text-align: center;
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 1.5em;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Ombre légère */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.training-option:hover {
+    transform: translateY(-5px); /* Légère élévation au survol */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3); /* Ombre plus marquée au survol */
+}
+
+/* Adaptation sur petits écrans (mobile) */
+@media (max-width: 768px) {
+    .image-carousel-container {
+        width: 80%; /* Largeur plus petite sur mobile */
+        height: 250px; /* Hauteur réduite */
+        margin-top: 30px; /* Espacement réduit */
+    }
+    
+    .training-options-container {
+        display: flex;
+        flex-direction: column; /* Les rectangles sont empilés */
+        align-items: center;
+        gap: 20px; /* Réduit l'espacement */
+    }
+
+    /* Ajustement de la largeur du conteneur global pour mobile */
+    .content-container {
+        flex-direction: column; /* Empile les éléments verticalement sur mobile */
+        align-items: center; /* Centre tout sur mobile */
+    }
+}
+
+
+/* Cercle cliquable qui apparait et disparait en bas à droite */
+#appearing-circle {
+    width: 150px; /* Diamètre du cercle */
+    height: 150px;
+    background-color: #ff5733; /* Couleur par défaut (orange) */
+    border-radius: 50%; /* Arrondi pour créer un cercle */
+    position: relative; /* Le cercle reste toujours en bas à droite de l'écran */
+    margin-left: 1500px;
+    bottom: 20px; /* Distance par rapport au bas de l'écran */
+    right: -120px; /* Commence en dehors de la vue à droite */
+    opacity: 0; /* Caché par défaut */
+    display: flex;
+    justify-content: center; /* Centre le texte horizontalement */
+    align-items: center; /* Centre le texte verticalement */
+    color: white; /* Couleur du texte */
+    font-size: 16px;
+    text-decoration: none; /* Supprime le soulignement par défaut des liens */
+    transition: background-color 0.3s ease; /* Transition fluide pour la couleur au survol */
+}
+
+/* Animation pour faire apparaitre le cercle depuis la droite */
+@keyframes slideIn {
+    0% {
+        right: -120px; /* Hors de l'écran à droite */
+        opacity: 0;    /* Transparent */
+    }
+    50% {
+        right: 20px;   /* Position à droite (visible) */
+        opacity: 1;    /* Opacité pleine */
+    }
+    100% {
+        right: 20px;   /* Reste visible */
+        opacity: 1;    /* Complètement opaque */
+    }
+}
+
+/* Animation pour faire disparaitre le cercle vers la droite */
+@keyframes slideOut {
+    0% {
+        right: 20px;   /* Position normale (visible) */
+        opacity: 1;    /* Complètement visible */
+    }
+    100% {
+        right: -120px; /* Hors de l'écran à droite */
+        opacity: 0;    /* De nouveau transparent */
+    }
+}
+
+/* Apparition du cercle avec animation */
+#appearing-circle.show {
+    animation: slideIn 0.5s forwards; /* Animation d'apparition */
+}
+
+/* Disparition du cercle avec animation */
+#appearing-circle.hide {
+    animation: slideOut 0.5s forwards; /* Animation de disparition */
+}
+
+/* Changement de couleur et mouvement au survol */
+#appearing-circle:hover {
+    background-color: #3498db; /* Couleur change au survol (bleu) */
+    transform: scale(1.1); /* Agrandit le cercle légèrement au survol */
+}
+
+.banner {
+    background-color: #0c70f2;  /* Couleur verte */
+    height: clamp(150px, 20vh, 300px); /* Hauteur flexible : min 150px, max 300px, adaptative à 20% de la hauteur de la fenêtre */
+    display: flex; /* Utiliser flex pour centrer le texte */
+    justify-content: center; /* Centrer horizontalement */
+    align-items: center; /* Centrer verticalement */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* Ombre légère */
+    color: white; /* Couleur du texte */
+    text-align: center; /* Centrer le texte */
+    width: 100%; /* Prend toute la largeur de l'écran */
+    margin-top: 0; /* Espace entre les rectangles et la bande */
+    margin-bottom: 0;
+}
+
+.banner h2 {
+    font-size: clamp(1.5rem, 5vw, 3rem);  /* Définit une taille de police flexible */
+    margin: 0;
+    white-space: nowrap;
+    color: #fff;
+}    
+
+/* Ajuster les icônes à côté des titres */
+.white-rectangle h3 {
+    display: flex; /* Utilise flexbox pour aligner l'icône avec le texte */
+    align-items: center;
+    font-weight: bold;
+}
+
+.white-rectangle h3 .icon {
+    width: 24px; /* Taille de l'icône */
+    height: 24px;
+    margin-right: 10px; /* Espace entre l'icône et le texte */
+}
+
+/* Ajustement du style des paragraphes pour les petits écrans */
+.white-rectangle p {
+    word-wrap: break-word; /* Permet de couper les mots trop longs */
+    white-space: normal;   /* Permet au texte de revenir à la ligne normalement */
+    line-height: 1.5;      /* Améliore l'espacement entre les lignes */
+}
+
+
+
+/* Conteneur principal */
+.container {
+    display: flex;
+    justify-content: center; /* Espace entre la portion gauche et droite */
+    align-items: center; /* Aligne la portion droite en haut */
+    padding: 20px;
+    gap: 100px; /* Ajoute un espace entre les deux sections */
+    max-width: 2100px; /* Largeur maximale du conteneur */
+    margin: 0 auto; /* Centre le conteneur sur la page */
+    margin-bottom: 0;
+    box-sizing: border-box; /* Inclut le padding dans la taille totale */
+    background-image: url('../../img/image_menu_1.jpg');
+    background-size: cover; /* L'image couvre toute la surface du conteneur */
+    background-position: center; /* Centrer l'image */
+    background-repeat: no-repeat; /* Empêche la répétition de l'image */
+}
+
+/* Section gauche */
+.left-side {
+   
+    max-width: 600px; /* Largeur maximale pour éviter que la section devienne trop large */
+    width: 100%; /* La section occupera toute la largeur disponible */
+    height: 80%;
+    background-color: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column; /* Disposition verticale pour les textes */
+    justify-content: center;
+    margin-left: 0; /* Aligné à gauche sans marge supplémentaire */
+    margin-right: 0; /* Pas de marge à droite */
+    margin-bottom: 0; /* Espace en bas */
+    padding: 20px; /* Ajout de padding pour un peu d'espace autour des textes */
+    box-sizing: border-box; /* Inclut le padding et la bordure dans la taille totale */
+}
+
+
+
+/* Conteneur des textes avec séparation */
+.white-rectangle-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Espace entre les éléments */
+}
+
+/* Styles des blocs de texte */
+.white-rectangle {
+    padding: 20px 0; /* Espace autour du texte */
+    border-bottom: 0.5px solid rgb(97, 91, 91); /* Trait noir en dessous */
+    text-align: left; /* Alignement du texte à gauche */
+}
+
+.white-rectangle:last-child {
+    border-bottom: none; /* Pas de trait sous le dernier élément */
+}
+
+
+/* Section droite */
+.right-side {
+   
+    width: 500px;
+    height: 500px;
+    background-color: #f0f0f0;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+
+/* Ombres pour les contenus gauche et droite */
+.left-side, .right-side {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* Ajoute une ombre légère */
+    border-radius: 20px; /* Coins arrondis pour un effet plus doux */
+}
+
+
+/* Carrousel d'images */
+.image-carousel {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 10px;
+    position: relative;
+}
+
+/* Conteneur des images */
+.carousel-images {
+    display: flex;
+    animation: slide 10s infinite;
+    width: 100%;
+    height: 100%;
+}
+
+/* Chaque image dans le carrousel */
+.carousel-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Animation pour le défilement du carrousel */
+@keyframes slide {
+    0% { transform: translateX(0); }
+    33% { transform: translateX(-100%); }
+    66% { transform: translateX(-200%); }
+    100% { transform: translateX(0); }
+}
+
+/* Par défaut, afficher uniquement les points de suspension */
+.dots {
+    display: inline;
+}
+
+/* Cacher le texte supplémentaire par défaut */
+.more-text {
+    display: none;
+}
+
+/* Style pour le bouton "voir plus" et "réduire" */
+.toggle-more a {
+    color: #0c70f2;
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* Ajustement du texte pour qu'il reste dans les marges */
+.white-rectangle p {
+    word-wrap: break-word; /* Empêche le texte de dépasser les marges */
+    white-space: normal; /* Permet les sauts de ligne */
+}
+
+/* Responsive design : ajuster la mise en page sur petits écrans */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column; /* Les sections seront empilées verticalement */
+    }
+
+    .left-side {
+        width: 100%; /* Prend 100% de la largeur sur petit écran */
+        margin-bottom: 20px; /* Ajoute un espace entre les deux sections */
+    }
+
+    .right-side {
+        width: 100%; /* Prend 100% de la largeur sur petit écran */
+        margin-bottom: 20vw;
+    }
+}
+/* Section Tarifs */
+
+.banner2 {
+    background-color: #0c70f2;  /* Couleur verte */
+    height: clamp(150px, 20vh, 300px); /* Hauteur flexible : min 150px, max 300px, adaptative à 20% de la hauteur de la fenêtre */
+    display: flex; /* Utiliser flex pour centrer le texte */
+    justify-content: center; /* Centrer horizontalement */
+    align-items: center; /* Centrer verticalement */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* Ombre légère */
+    text-align: center; /* Centrer le texte */
+    width: 100%; /* Prend toute la largeur de l'écran */
+    margin-top: 0; /* Espace entre les rectangles et la bande */
+    margin-bottom: 2em;
+}
+
+.banner2 h2 {
+    font-size: clamp(1.5rem, 5vw, 3rem);  /* Définit une taille de police flexible */
+    margin: 0;
+    white-space: nowrap;
+    color: white;
+}    
+
+.tarifs-section {
+    text-align: center;
+    margin-bottom: 50px;
+    margin-top: 0; /* Ajout de marge pour espacer avec la section précédente */
+    
+}
+
+.tarifs-title {
+    font-size: 28px;
+    color: #0c70f2;
+    margin-bottom: 30px;
+}
+/* Conteneur principal pour les groupes de rectangles */
+.rectangles-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 100px; /* Espace entre les groupes */
+}
+
+/* Chaque ligne de 4 rectangles */
+.group-row {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    flex-wrap: wrap; /* S'adapte aux petits écrans */
+}
+
+/* Carte de prix */
+.pricing-card {
+    background-color: white;
+    width: 300px;
+    height: auto; /* Ajuste la hauteur en fonction du contenu */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    transition: transform 0.3s ease; /* Transition pour l'effet de survol */
+}
+
+.pricing-card:hover {
+    transform: translateY(-10px); /* Animation lors du survol */
+}
+
+/* En-tête avec dégradé vert */
+.card-header {
+    width: 100%;
+    text-align: center;
+    color: white;
+    padding: 20px;
+    font-size: 20px;
+    background: linear-gradient(135deg, #0c70f2, #0c70f2); /* Vert foncé à vert clair */
+    border-radius: 10px 10px 0 0;
+}
+
+.card-header h2{
+    color: white;
+}
+
+/* Contenu du corps de la carte */
+.card-body {
+    text-align: center;
+}
+
+.feature-box {
+    background-color: #f9f9f9;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Bouton S'abonner */
+.subscribe-button {
+    background: linear-gradient(135deg, #0c70f2, #0c70f2);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.subscribe-button:hover {
+    background-color: #145a32;
+}
+
+/* Fond gris clair sous la section */
+.background-grey {
+    width: 500%;
+    height: 500px;
+    background-color: #f0f0f0;
+    margin-top: 30px;
+}
+
+/* Media query pour petits écrans */
+@media (max-width: 768px) {
+    .card-header h2{
+        font-size: 20px;
+    }
+    /* Aligner les cartes de prix verticalement sur les petits écrans */
+    .group-row {
+        flex-direction: column;
+        gap: 30px; /* Espace réduit entre les éléments pour les petits écrans */
+    }
+
+    /* Réduire la taille des cartes pour mieux s'adapter à l'écran */
+    .pricing-card {
+        width: 100%; /* Prend toute la largeur disponible sur petit écran */
+        max-width: 300px; /* Largeur maximale pour éviter qu'elle ne devienne trop large */
+        height: auto; /* Ajustement automatique de la hauteur */
+    }
+}
+
+.contact-container {
+    width: 90%;
+    max-width: 600px;
+    padding: 20px;
+    background-color: #f5f5f5;
+    border-radius: 10px;
+    box-shadow: 5px 5px 2px rgba(0, 0, 0, 0.1);
+    margin: 100px auto;
+    text-align: center;
+}
+
+.contact-container h2 {
+    color: #0c70f2;
+    margin-bottom: 30px;
+    font-size: 32px;
+}
+
+.contact-container input,
+.contact-container textarea {
+    width: 90%;
+    padding: 15px;
+    margin-bottom: 25px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    font-size: 16px;
+}
+
+.contact-container input::placeholder,
+.contact-container textarea::placeholder {
+    color: #999;
+}
+
+.contact-container textarea {
+    height: 150px;
+    resize: none;
+}
+
+.submit-button {
+    width: 40%;
+    padding: 10px;
+    border: none;
+    background-color: #0c70f2;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.submit-button:hover {
+    background-color: rgba(15, 81, 235, 0.9);
+}
+
+
+
+.contact-box {
+    width: 600px;
+    height: 650px;
+    background-color: #0c70f2; /* Couleur verte */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Légère ombre */
+    border-radius: 10px;
+    margin-top: 500px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start; /* Alignement à gauche sur grand écran */
+    position: relative;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.contact-title {
+    font-size: 32px;
+    color: white;
+    margin-bottom: 10px;
+    margin-top: 20px;
+    text-align: center;
+    width: 100%;
+}
+
+.contact-info {
+    list-style: none;
+    padding: 0;
+    margin-top: 40px;
+}
+
+.contact-info li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+    margin-left: 60px;
+}
+
+.contact-info .icon {
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+}
+
+.contact-info a {
+    color: white;
+    font-size: 18px;
+    text-decoration: none;
+}
+
+.contact-info a:hover {
+    text-decoration: underline;
+}
+
+/* Ajustements pour les petits écrans */
+@media screen and (max-width: 768px) {
+    .contact-box {
+        width: 80%; /* La boîte occupe 80% de la largeur de l'écran */
+        margin: 50px auto; /* Centrage horizontal et marge en haut */
+        height: auto; /* Ajustement de la hauteur pour qu'elle s'adapte au contenu */
+        left: 0; /* Réinitialisation de la position 'left' pour empêcher un décalage */
+        transform: none; /* Supprimer la transformation pour éviter un déplacement de 50% */
+    }
+
+    .contact-title {
+        text-align: center; /* Centrer le titre */
+        margin-top: 0; /* Ajustement de la marge supérieure */
+    }
+
+    .contact-info li {
+        margin-left: 0; /* Réinitialisation de la marge gauche */
+        flex-direction: row; /* Icône et texte sur la même ligne */
+        align-items: flex-start; /* Aligner les éléments en haut */
+    }
+
+    .contact-info .icon {
+        margin-right: 10px; /* Espacement entre l'icône et le texte */
+    }
+}
+
+
+/* Style du rectangle avec ombre */
+.visitor-counter {
+    width: 300px;
+    height: 200px;
+    border: 2px solid;
+    border-radius: 10px;
+    border-color: #0c70f2;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Ombre légère */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    margin: 0 auto; /* Centré horizontalement */
+    text-align: center;
+    box-sizing: border-box; 
+}
+
+.visitor-slide {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+
+.visitor-slide.active {
+    opacity: 1;
+}
+
+/* Style pour le titre */
+.visitor-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 10px;
+    flex-shrink: 0; /* Empêche le redimensionnement du texte */
+    white-space: nowrap; /* Empêche le retour à la ligne */
+}
+
+   /* Style pour le nombre de visiteurs */
+.visitor-number {
+    font-size: 40px;
+    font-weight: bold;
+    color: #0c70f2;
+    margin-top: 5px; /* Ajoute un espace entre le titre et le nombre */
+    flex-shrink: 0; /* Empêche le redimensionnement */
+    text-align: center; /* Aligne le nombre au centre */
+    white-space: normal; /* Permet de revenir à la ligne */
+}
+
+/* Style pour le logo WhatsApp */
+.whatsapp-logo {
+    position: fixed;
+    bottom: 20px; /* Distance par rapport au bas de l'écran */
+    right: 20px;  /* Distance par rapport à la droite de l'écran */
+    width: 50px;  /* Largeur du cercle */
+    height: 50px; /* Hauteur du cercle */
+    border-radius: 50%; /* Pour rendre l'icône circulaire */
+    background-color: white; /* Couleur de fond */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Ombre pour l'effet de relief */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; /* Pour que le logo soit au-dessus de tout le contenu */
+}
+
+.whatsapp-logo img {
+    width: 100%; /* Pour que l'image remplisse le cercle */
+    height: 100%;
+    border-radius: 50%; /* L'image reste circulaire */
+}
+
+/* Styles pour le pied de page */
+
+
+
+.pricing-intro h3{
+    color: #0c70f2;
+    font-size: 28px;
+    text-align: center;
+    width: 80%;
+    margin: 0 auto;
+    margin-top: 30px;
+}
+
+.pricing-intro p{
+    font-size: 20px;
+    text-align: center;
+    color: #555;
+    font-weight: bold;
+    width: 80%;
+    margin: 0 auto;
+    margin-top: 30px;
+    margin-bottom: 20px;
+}
+
+.pricing-intro span{
+    color: #0c70f2;
+    font-weight: bold; 
+}
+
+.pricing-intro hr{
+    border: 1px solid #ccc;
+    width: 90%;
+    margin: 20px auto;
+}

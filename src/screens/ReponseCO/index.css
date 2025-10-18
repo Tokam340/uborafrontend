@@ -1,0 +1,379 @@
+.testce-container{
+    width: 100%;
+}
+.top-container h2 {
+    font-size: 1.5em; /* Applique la taille de manière prioritaire */
+    justify-content: center;
+    margin-left: 8vw;
+    display: flex;
+    padding: 1vw 2vw;
+    color: #0c70f2;
+}
+
+/* Style des cercles numérotés */
+#question-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 5vh auto;
+    width: 60vw; /* Utilisation de vw pour rendre la largeur réactive */
+    text-align: center;
+    background-color: #f4f4f4;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.circle {
+    width: 2vw; /* Utilisation de vw pour la taille */
+    height: 2vw;
+    border-radius: 50%;
+    background-color: green;
+    color: white;
+    font-size: 1vw; /* Taille réactive du texte */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0.5vw;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.circle a{
+    text-decoration: none;
+    list-style-type: none;
+    color: white;
+}
+
+
+/* Style pour le cercle sélectionné */
+.circle.selec {
+    background-color: red; /* Vert pour le cercle sélectionné */
+    color: #f0f0f0; /* Texte blanc */
+    border-color: red;
+    
+}
+
+.option-text.false {
+    background-color: red; /* Vert pour le cercle sélectionné */
+    color: #f0f0f0; /* Texte blanc */
+    border-color: red;
+    
+}
+
+.option-text.true {
+    background-color: green; /* Vert pour le cercle sélectionné */
+    color: #f0f0f0; /* Texte blanc */
+    border-color: green;
+    
+}
+
+/* Style du bloc de texte (question + texte + options) dans un rectangle arrondi plus grand */
+
+
+/* Style pour le timer */
+
+
+
+/* Conteneur pour les boutons de navigation */
+
+
+#submit-container {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 2vh;
+}
+
+/* Boutons */
+button {
+    background-color: #0c70f2;
+    color: white;
+    padding: 0.3vw 0.8vw;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1vw;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.3s ease;
+}
+    
+
+button:hover {
+    background-color: #0c70f2;
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2);
+}
+.question-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 3vh auto;
+    padding: 2vh 2vw;
+    background-color: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    max-width: 60vw;
+    width: 90%;
+    box-sizing: border-box;
+}
+
+/* Style du bloc de texte spécifique (avec image ou texte) */
+.question-text {
+    width: 40%;
+    height: auto;
+    border-radius: 10px;
+    padding: 2vw;
+    overflow-wrap: break-word;
+    background-color: #f9f9f9;
+    border: 2px solid #ccc;
+    box-sizing: border-box;
+    text-align: justify;
+    margin-bottom: 3vw;
+}
+
+.question-text img {
+    width: 100%;
+    height: auto;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* Style de la question */
+.question {
+    font-size: 1.2vw;
+    width: 80%;
+    text-align: left;
+    color: black;
+}
+.question-num-container{
+    width: 80%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+.question-num{
+    font-weight: bold;
+    font-size: 1.2vw;
+    color: #000;
+}
+#options{
+    width: 100%;
+    margin: 0px auto;
+}
+.option{
+    font-size: 1vw;
+    width: 50%;
+    margin: 0px auto;
+    margin-bottom: 1vw;  
+}
+.option-text{
+    background-color: #f0f0f0;
+    padding-top: 10px;
+    margin-left: 20px;
+    width: 90%;
+    border-radius: 10px;
+    padding-left: 20px;
+    border: 1px solid #0c70f2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+.option-text:hover{
+    cursor: pointer;
+}
+.option-text-click{
+    background-color: #0c70f2;
+    color: white;
+}
+
+@media screen and (max-width: 480px) {
+    .top-container h2{
+        font-size: 18px;
+        text-align: center;
+    }
+    .circle{
+        width: 8vw;
+        height: 8vw;
+        font-size: 4vw;
+        margin-bottom: 10px;
+        margin-right: 5px;
+    }
+    #question-navigation{
+        margin: 5vh 10px;
+        width: 96%;
+    }
+    .question-container{
+        margin: 5vh 10px;
+        margin: auto;
+    }
+    .question-text{
+        width: 140%;
+    }
+    .question-num{
+        font-size: 3.5vw;
+    }
+    .question-num-container{
+        width: 140%;
+        margin-bottom: 15px;
+    }
+    .question{
+        font-size: 3.5vw;
+        width: 140%;
+    }
+    #options{
+        width: 100%;
+        margin: 0px auto;
+    }
+    .option{
+        font-size: 3.5vw;
+        width: 100%;
+        margin: 0px auto; 
+    }
+    .option-text{
+        background-color: #f0f0f0;
+        padding-top: 15px;
+        margin-left: 20px;
+        width: 90%;
+        border-radius: 10px;
+        padding-left: 20px;
+        border: 1px solid #0c70f2;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .option-text:hover{
+        cursor: pointer;
+    }
+    .option-text-click{
+        background-color: #0c70f2;
+        color: white;
+    }
+
+    .option-text.false {
+        background-color: red; /* Vert pour le cercle sélectionné */
+        color: #f0f0f0; /* Texte blanc */
+        border-color: red;
+        
+    }
+    
+    .option-text.true {
+        background-color: green; /* Vert pour le cercle sélectionné */
+        color: #f0f0f0; /* Texte blanc */
+        border-color: green;
+        
+    }
+    button.btn-result {
+        background-color: #0c70f2;
+        color: white;
+        padding: 10px 0px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 17px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transition: box-shadow 0.3s ease;
+        width: 30%; 
+        margin: 5vh auto;
+        gap: 5vw;
+    }
+    
+    button.btn-result:hover {
+        background-color: #0c70f2;
+        box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2);
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .circle{
+        width: 8vw;
+        height: 8vw;
+        font-size: 3vw;
+        margin-bottom: 10px;
+        margin-right: 5px;
+    }
+    #question-navigation{
+        margin: 5vh 10px;
+        width: 96%;
+    }
+    .question-container{
+        margin: 5vh 10px;
+        margin: auto;
+    }
+    .question-text{
+        width: 140%;
+    }
+    .question-num{
+        font-size: 3.5vw;
+    }
+    .question-num-container{
+        width: 140%;
+        margin-bottom: 15px;
+    }
+    .question{
+        font-size: 3.5vw;
+        width: 140%;
+    }
+    #options{
+        width: 100%;
+        margin: 0px auto;
+    }
+    .option{
+        font-size: 3.5vw;
+        width: 100%;
+        margin: 0px auto;
+    }
+    .option .option-text{
+        background-color: #f0f0f0;
+        padding-top: 15px;
+        margin-left: 20px;
+        width: 90%;
+        border-radius: 10px;
+        padding-left: 20px;
+        border: 1px solid #0c70f2;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .option .option-text-click{
+        background-color: #0c70f2;
+        color: white;
+    }
+
+    .option-text.false {
+        background-color: red; /* Vert pour le cercle sélectionné */
+        color: #f0f0f0; /* Texte blanc */
+        border-color: red;
+        
+    }
+    
+    .option-text.true {
+        background-color: green; /* Vert pour le cercle sélectionné */
+        color: #f0f0f0; /* Texte blanc */
+        border-color: green;
+        
+    }
+
+    button.btn-result {
+        background-color: #0c70f2;
+        color: white;
+        padding: 10px 0px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 17px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transition: box-shadow 0.3s ease;
+        width: 30%; 
+        margin: 5vh auto;
+        gap: 5vw;
+    }
+        
+    
+    button.btn-result:hover {
+        background-color: #0c70f2;
+        box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2);
+    }
+}

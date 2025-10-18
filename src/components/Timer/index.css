@@ -1,0 +1,45 @@
+.timer{
+    font-size: 0.8vw;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 1vh;
+    position: fixed;
+    top: 1vw;
+    right: 5vw;
+    background-color: #f0f0f0;
+    border: 2px solid #0c70f2;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    border-radius: 10px;
+    width: 10vw;
+    height: 2vw; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 5px;
+}
+
+.timer span{
+    color: red;
+}
+
+@media screen and (max-width: 480px) {
+    .timer{
+        position: relative;
+        width: 70%;
+        margin: auto;
+        height: 8vw;
+        font-size: 13px;
+    }
+    
+}
+
+@media screen and (max-width: 768px) {
+    .timer{
+        position: relative;
+        width: 70%;
+        margin: auto;
+        height: 8vw;
+        font-size: 13px;
+    }
+}

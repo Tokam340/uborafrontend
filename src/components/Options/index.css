@@ -1,0 +1,30 @@
+#options{
+    width: 100%;
+    margin: 0px auto;
+}
+.option{
+    font-size: 1vw;
+    width: 50%;
+    margin: 0px auto;
+    margin-bottom: 1vw;  
+}
+.option-text{
+    background-color: #f0f0f0;
+    padding-top: 10px;
+    margin-left: 20px;
+    width: 90%;
+    border-radius: 10px;
+    padding-left: 20px;
+    border: 1px solid #0c70f2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+.option-text:hover{
+    cursor: pointer;
+}
+.option-text-click{
+    background-color: #0c70f2;
+    color: white;
+}

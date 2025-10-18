@@ -1,0 +1,1 @@
+export const myKeyApi = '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'

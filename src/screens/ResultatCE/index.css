@@ -1,0 +1,107 @@
+.contain{
+    max-width: 800px;
+    margin: 10px auto;
+    padding: 0 10px;
+}
+
+.resultat-title{
+    color: #0c70f2;
+}
+
+.text{
+    text-align: center;
+    background-color: #dcdcdc;
+    padding: 10px 0;
+    border-radius: 5px;
+    margin-bottom: 30px;
+}
+
+.score{
+    text-align: center;
+    background-color: #0c70f2;
+    padding: 20px 0;
+    color: #fff;
+    border-radius: 5px;
+    font-size: 23px;
+}
+
+.tdc{
+    color: #0c70f2;
+    margin: 30px 0;
+    box-shadow: 5px 5px 10px black;
+    font-size: 20px;
+    padding: 20px 0;
+    border-radius: 5px;
+}
+
+.score-table-container{
+    margin: 50px auto;
+}
+
+.score-table{
+    box-shadow: 3px 3px 15px black;
+    border-radius: 5px;
+}
+
+tr, td, th{
+    border: 1px solid #dcdcdc;
+    text-align: center;
+    padding: 1rem;
+}
+
+th{
+    background-color: #0c70f2;
+    color: #fff;
+}
+
+button.result-btn {
+    display: block;
+    margin: 20px auto;
+    padding: 10px 20px;
+    background-color: #0c70f2;
+    color: white;
+    text-decoration: none;
+    border: none;
+    width: 90%;
+    border-radius: 5px;
+    font-size: 17px;
+    cursor: pointer;
+}
+.link-result{
+    text-decoration: none;
+    width: 50%;
+}
+
+.bottom{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 95%;
+}
+
+button.result{
+    background-color: #b2b2b2;
+    text-decoration: none;
+}
+
+.result:hover{
+    background-color: #b2b2b2;
+}
+
+@media screen and (max-width: 480px) {
+    tr, td, th{
+        font-size: 8px;
+    }
+    h1, .text{
+        font-size: 15px;
+    }
+    .score{
+        font-size: 17px;
+    }
+}
+
+@media screen and (max-width: 600px){
+    tr, td, th{
+        font-size: 10px;
+    }
+}

@@ -1,0 +1,52 @@
+.circ {
+    width: 2vw; 
+    height: 2vw;
+    border-radius: 50%;
+    background-color: #fff;
+    color: #0c70f2;
+    border: 1px solid #b2b2b2;
+    font-size: 1vw; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0.5vw;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+
+.circ.selected {
+    background-color: #f0f0f0;
+    color: #0c70f2;
+    border: 1px solid #0c70f2;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1)
+    
+}
+
+.circ.ans {
+    background-color: #0c70f2;
+    color: #fff;
+    border: 1px solid #0c70f2;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1)
+    
+}
+
+@media screen and (max-width: 480px) {
+    .circ{
+        width: 8vw;
+        height: 8vw;
+        font-size: 4vw;
+        margin-bottom: 10px;
+        margin-right: 5px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .circ{
+        width: 8vw;
+        height: 8vw;
+        font-size: 3vw;
+        margin-bottom: 10px;
+        margin-right: 5px;
+    }
+}

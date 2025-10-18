@@ -1,0 +1,121 @@
+.footer {
+    background-color: #0c70f2;
+    color: white;
+    width: 100%;
+    height: auto;
+    margin-top: 0;
+    padding-top: 30px;
+}
+
+.footer-container {
+    padding: 0 150px;
+    margin-top: 30px;
+    margin-bottom: 80px;
+}
+
+.footer-column{
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    gap: 200px;
+}
+
+.footer-column h3 {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.footer-column ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.footer-column ul li {
+    margin-bottom: 10px;
+}
+
+.footer-column ul li a {
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-column ul li a:hover {
+    color: #ffffffa3;
+}
+
+.footer-logo{
+    width: 500px;
+    height: 100px;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 10px;
+    padding: 10px 0;
+    font-size: 14px;
+    background-color: #0c70f2; /* Couleur légèrement plus foncée pour différencier */
+}
+
+.social-network{
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+.social-icon{
+    text-decoration: none;
+    color: white;
+    cursor: pointer;
+}
+
+/* Ajustements pour le pied de page sur les petits écrans */
+@media screen and (max-width: 768px) {
+
+    
+    .footer-logo{
+        width: 250px;
+        height: 50px;
+    }
+
+    .footer-container {
+        padding: 0 15px;
+        margin-top: 10px;
+        margin-bottom: 20px;
+    }
+
+    .footer-column{
+        gap: 80px;
+    }
+
+    .footer-column h3 {
+        font-size: 15px;
+    }
+    
+    .footer-bottom {
+        position: relative;
+        text-align: center; /* Centrer le texte dans la bande verte */
+        margin-top: 0; /* Supprimer l'espace entre le footer et le footer-bottom */
+    }
+}
+
+
+@media screen and (max-width: 480px) {
+    .footer-logo{
+        width: 150px;
+        height: 40px;
+    }
+
+    .footer-container {
+        padding: 0 15px;
+        margin-top: 10px;
+        margin-bottom: 20px;
+    }
+
+    .footer-column{
+        gap: 70px;
+    }
+
+    .footer-column h3 {
+        font-size: 15px;
+    }
+}

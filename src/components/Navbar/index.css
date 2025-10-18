@@ -1,0 +1,194 @@
+
+#main-menu{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 3%;
+    width: 95%;
+    border-bottom: 2px solid #0c70f2;
+    background-color: #fff;
+    
+}
+
+.logo{
+    width: 150px;
+    height: 50px;
+}
+
+#main-menu nav ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    
+}
+
+#main-menu nav ul li a {
+    text-decoration: none;
+    color: #0c0b0b;
+    font-size: 16px;
+    transition: font-size 0.3s ease-in-out; 
+}
+
+#main-menu nav ul li a:hover{
+    color: #0c70f2;
+}
+
+.btn-connexion img{
+    width: 20px;
+    margin-right: 5px;
+    margin-bottom: 3px;
+}
+
+.btn-connexion{
+    text-decoration: none;
+    color: #000;
+    background-color: #b2b2b2;
+    padding: 10px 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.link-connexion{
+    text-decoration: none;
+    color: #000;
+}
+/* ---- MEDIA QUERIES ---- */
+
+
+
+/* ---- MEDIA QUERY POUR GRANDS ÉCRANS ---- */
+@media (min-width: 768px) {
+    /* Afficher le menu principal (pour grands écrans) */
+    .main-menu {
+        display: block;
+    }
+
+    /* Cacher le hamburger */
+    #hamburger-menu {
+        display: none;
+    }
+
+    /* Masquer le menu du hamburger */
+    #nav-menu {
+        display: none;
+    }
+
+    /* Cacher la top-bar nav (partie avec UBORA, FORMATIONS, etc.) */
+    .top-bar nav {
+        display: block;
+    }
+}
+
+/* Réduction de la taille du texte pour les écrans de taille moyenne */
+@media (max-width: 768px) {
+    #main-menu{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo{
+        width: 100px;
+        height: 40px;
+    }
+    #main-menu nav, .btn-connexion{
+        display: none;
+    }
+    #hamburger-menu {
+        display: block;
+        position: absolute;
+        top: 6px;
+        right: 20px;
+        z-index: 2000;
+        cursor: pointer;
+        background-color: transparent;
+        color: #0c70f2;
+        font-size: 35px;
+    }
+    #close-menu {
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        font-size: 24px;
+        color: #333;
+    }
+    
+    #close-menu:hover {
+        color: #0c70f2; /* Change la couleur au survol */
+        cursor: pointer;
+    }
+
+    #nav-menu {
+        display: none; /* Déjà existant */
+        position: absolute;
+        top: 60px; /* Ajustez si nécessaire */
+        margin-top: -6.5px;
+        right: 0; /* Garde l'alignement à droite */
+        width: 70%; /* Limite la largeur */
+        height: auto; /* Ajustement dynamique */
+        background-color: white;
+        z-index: 10000;
+        padding: 10px;
+        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+        transition: transform 0.5s ease-in-out; /* Animation douce lors de l'apparition */
+        transform: translateX(100%); /* Initialement cachée */
+        text-align: right; /* Alignement à droite */
+    }
+    
+    #nav-menu.show {
+        display: block; /* Assurez-vous que cela est affiché lorsque la classe 'show' est ajoutée */
+        transform: translateX(0); /* Apparition avec animation */
+    }
+    
+    #nav-menu ul {
+        list-style-type: none; /* Supprime les puces */
+        padding: 0; /* Supprime le remplissage */
+        margin: 0; /* Supprime la marge */
+    }
+    
+    #nav-menu li {
+        display: flex; /* Utiliser flexbox pour aligner le texte et l'icône */
+        justify-content: space-between; /* Espace entre le texte et l'icône */
+        align-items: center; /* Aligne verticalement au centre */
+        padding: 5px 0; /* Ajouter un peu de padding */
+        border-bottom: 1px solid #ddd; /* Séparateur fin entre les éléments */
+        transition: background-color 0.3s, color 0.3s; /* Animation douce au survol */
+    }
+
+    
+    #nav-menu li:last-child {
+        border-bottom: none; /* Supprimer la ligne pour le dernier élément */
+    }
+    
+    #nav-menu li a {
+        display: flex; /* Utiliser flexbox pour aligner le texte et l'icône */
+        justify-content: space-between; /* Espace entre le texte et l'icône */
+        align-items: center; /* Aligne verticalement au centre */
+        margin: 1px 0; /* Interligne de 1px entre les éléments */
+        padding: 10px; /* Ajoute un peu de rembourrage pour le confort */
+        transition: background-color 0.3s; /* Ajoute une transition pour l'effet au survol */
+        text-decoration: none; /* Enlève le soulignement par défaut */
+        color: #333; /* Définit la couleur du texte */
+        font-weight: 500; /* Définit une graisse de police pour plus de visibilité */
+    }
+    
+    #nav-menu li:hover {
+        background-color: #f0f0f0; /* Change la couleur de fond au survol */
+        text-decoration: underline; /* Ajoute un soulignement au survol */
+        color: #0c70f2; /* Change la couleur au survol */
+        cursor: pointer;
+    }
+    
+    #nav-menu li img {
+        height: 20px; /* Ajustez la taille des icônes */
+        width: 20px; /* Corrige 'weight' en 'width' */
+        margin-left: 10px; /* Espacement entre le texte et l'icône */
+        vertical-align: middle; /* Aligne l'icône au milieu du texte */
+    }
+}
